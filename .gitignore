@@ -10,7 +10,7 @@ test-results
 .env.*.local
 *.log
 .DS_Store
-storage
+/storage
 apps/api/storage
 apps/api/tmp
 .vscode
