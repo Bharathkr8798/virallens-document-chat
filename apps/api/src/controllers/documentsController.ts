@@ -136,6 +136,9 @@ export async function previewFile(
       "Content-Disposition",
       `inline; filename="${version.original_filename.replace(/"/g, "")}"`,
     );
+    // Allow cross-origin iframe preview from the Vercel web app
+    res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+    res.removeHeader("X-Frame-Options");
     res.send(buffer);
   } catch (error) {
     next(error);
