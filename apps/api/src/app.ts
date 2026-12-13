@@ -2,7 +2,7 @@ import express, { type Express } from "express";
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
-import { env } from "./config/env.js";
+import { isAllowedWebOrigin } from "./config/env.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { authRoutes } from "./routes/authRoutes.js";
 import { documentRoutes } from "./routes/documentRoutes.js";
@@ -17,11 +17,7 @@ export function createApp(): Express {
     cors({
       origin(origin, callback) {
         // Non-browser clients (curl, health checks) send no Origin
-        if (!origin) {
-          callback(null, true);
-          return;
-        }
-        if (env.webOrigins.includes(origin)) {
+        if (isAllowedWebOrigin(origin)) {
           callback(null, true);
           return;
         }

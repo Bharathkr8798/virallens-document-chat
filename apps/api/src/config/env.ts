@@ -21,7 +21,7 @@ function parseOrigins(raw: string | undefined, fallback: string): string[] {
   const value = raw?.trim() || fallback;
   return value
     .split(",")
-    .map((s) => s.trim())
+    .map((s) => s.trim().replace(/\/+$/, ""))
     .filter(Boolean);
 }
 
@@ -29,6 +29,19 @@ const webOrigins = parseOrigins(
   process.env.WEB_ORIGIN,
   "http://localhost:3000",
 );
+
+/** Exact WEB_ORIGIN match, plus https://*.vercel.app for hosted web deploys. */
+export function isAllowedWebOrigin(origin: string | undefined): boolean {
+  if (!origin) return true;
+  const normalized = origin.replace(/\/+$/, "");
+  if (webOrigins.includes(normalized)) return true;
+  try {
+    const url = new URL(normalized);
+    return url.protocol === "https:" && url.hostname.endsWith(".vercel.app");
+  } catch {
+    return false;
+  }
+}
 
 export const env = {
   nodeEnv,
