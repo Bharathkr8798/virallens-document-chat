@@ -1,0 +1,16 @@
+# Prefer deploying with Dockerfile from the monorepo root:
+#   Dockerfile path: apps/api/Dockerfile
+#   Root directory:  (repository root)
+#
+# Required env: DATABASE_URL, SESSION_SECRET, STORAGE_SIGNING_SECRET,
+# STORAGE_BACKEND=supabase, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY,
+# WEB_ORIGIN, OPENAI_API_KEY, NODE_ENV=production
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/health"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5

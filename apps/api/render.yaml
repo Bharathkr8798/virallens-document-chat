@@ -1,0 +1,16 @@
+# Optional Blueprint for Render.com — or create a Web Service manually.
+services:
+  - type: web
+    name: virallens-api
+    runtime: node
+    rootDir: .
+    buildCommand: cd ../.. && pnpm install --frozen-lockfile=false && pnpm --filter @virallens/shared build && pnpm --filter @virallens/api build
+    startCommand: cd ../.. && pnpm --filter @virallens/api db:migrate && pnpm --filter @virallens/api start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STORAGE_BACKEND
+        value: supabase
+      - key: AI_PROVIDER
+        value: openai

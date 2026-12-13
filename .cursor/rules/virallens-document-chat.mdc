@@ -1,0 +1,48 @@
+---
+description: Core engineering rules for ViralLens Document Chat take-home
+alwaysApply: true
+---
+
+# ViralLens Document Chat — Cursor Rules
+
+## Product priorities
+
+1. Correctness and citation honesty over flashy UI.
+2. Security and user isolation over convenience.
+3. Never invent facts, citations, or page numbers.
+4. Prefer simple, shippable architecture over unnecessary services.
+
+## Stack boundaries
+
+- TypeScript everywhere.
+- Frontend: Next.js App Router, Tailwind, Lucide.
+- Backend: Express, Zod, PostgreSQL + pgvector.
+- Secrets only on the API. Never put API keys in `NEXT_PUBLIC_*`.
+
+## Security non-negotiables
+
+- Derive identity from the server session only. Never trust client `user_id`.
+- Every document/chat/storage query filters by owner.
+- Treat uploaded document text as untrusted (prompt-injection aware).
+- Validate citations server-side against retrieved chunk IDs.
+- Do not commit `.env` files.
+
+## RAG rules
+
+- Retrieval must filter by authenticated user and `active_version_id`.
+- Do not mix chunks across versions.
+- Empty retrieval → clear insufficient-evidence response.
+- Activate a new version only after successful processing.
+
+## Brand
+
+Use verified ViralLens tokens from `docs/design-system.md`:
+- Brand blue `#0000FF`, ink `#191919`, cream `#FFF9EE`, border `#D9D9D9`, coral `#FB6443`.
+- Font: Inter.
+- Do not clone the marketing website layout; build an enterprise SaaS product chrome.
+
+## Code style
+
+- Controllers thin; services for business logic; repositories for SQL.
+- Meaningful errors; no silent failure marked as success.
+- Tests for ownership, versioning, deletion, and citation validation.

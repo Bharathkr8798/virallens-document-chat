@@ -1,0 +1,22 @@
+{
+  "name": "virallens-document-chat",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @virallens/api --filter @virallens/web dev",
+    "dev:api": "pnpm --filter @virallens/api dev",
+    "dev:web": "pnpm --filter @virallens/web dev",
+    "build": "pnpm --filter @virallens/shared build && pnpm --filter @virallens/api build && pnpm --filter @virallens/web build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r --filter @virallens/api --filter @virallens/shared test",
+    "test:e2e": "pnpm --filter @virallens/web test:e2e",
+    "db:migrate": "pnpm --filter @virallens/api db:migrate",
+    "typecheck": "pnpm -r typecheck",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down -v"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

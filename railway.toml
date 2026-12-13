@@ -1,0 +1,11 @@
+# Deploy the API from the monorepo root with this file.
+# In Railway: leave Root Directory empty (repository root).
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "apps/api/Dockerfile"
+
+[deploy]
+healthcheckPath = "/health"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
