@@ -10,9 +10,10 @@ test-results
 .env.*.local
 *.log
 .DS_Store
-storage
-apps/api/storage
-apps/api/tmp
+# Local uploaded-file directories (NOT apps/api/src/services/storage source code)
+/storage/
+apps/api/storage/
+apps/api/tmp/
 .vscode
 .idea
 *.tsbuildinfo
