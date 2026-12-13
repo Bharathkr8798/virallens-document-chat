@@ -11,7 +11,8 @@ RUN pnpm install --frozen-lockfile=false
 FROM deps AS build
 COPY packages/shared packages/shared
 COPY apps/api apps/api
-RUN pnpm --filter @virallens/shared build && pnpm --filter @virallens/api build
+RUN pnpm --filter @virallens/shared build && pnpm --filter @virallens/api build \
+  && test -f apps/api/dist/db/migrations/001_init.sql
 
 FROM base AS runner
 WORKDIR /app
